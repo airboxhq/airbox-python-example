@@ -2,7 +2,7 @@ import os
 
 from airboxhq import Airbox
 
-client = Airbox(api_key=os.environ["WHATSAPP_API_KEY"])
+client = Airbox(api_key=os.environ["AIRBOX_API_KEY"])
 
 data = client.messages.send(
     to="+77011234567",
