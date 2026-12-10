@@ -1,14 +1,18 @@
 import os
+import sys
 
-from airboxhq import Airbox
+from airboxhq import Airbox, AirboxError
 
 client = Airbox(api_key=os.environ["AIRBOX_API_KEY"])
 
-data = client.messages.send_text(
-    to="+77011234567",
-    body="Hello! Your order #1042 is ready, and you can pick it up today until 8 pm.",
-    channel="whatsapp",
-    idempotency_key="order-1042",
-)
+try:
+    data = client.messages.send_text(
+        to="+77011234567",
+        body="Hello! Your order #1042 is ready, and you can pick it up today until 8 pm.",
+        channel="whatsapp",
+        idempotency_key="order-1042",
+    )
+except AirboxError as error:
+    sys.exit(str(error))
 
 print(data)
